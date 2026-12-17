@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Program / Event - Mapos</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="logo">📍</span>
+        <strong>Mapos</strong>
+      </div>
+
+      <nav class="side-nav">
+        <a href="admin.html">Dashboard</a>
+        <a href="admin-facilities.html">Manage Facilities</a>
+        <a href="admin-events.html" class="active">Manage Programs &amp; Events</a>
+      </nav>
+
+      <button id="logout" class="logout" type="button">Log out</button>
+    </aside>
+
+    <main class="content">
+      <a class="back-link left" href="admin-events.html">&lsaquo; Back to programs &amp; events</a>
+      <h1 id="form-title">Add Program / Event</h1>
+
+      <form id="event-form" class="card form-card" novalidate>
+        <label for="title">Title <span class="req">*</span></label>
+        <input id="title" type="text" />
+
+        <div class="two-cols">
+          <div>
+            <label for="type">Type <span class="req">*</span></label>
+            <select id="type">
+              <option value="">Select type</option>
+              <option value="Program">Program</option>
+              <option value="Event">Event</option>
+            </select>
+          </div>
+          <div>
+            <label for="date">Date <span class="req">*</span></label>
+            <input id="date" type="date" />
+          </div>
+        </div>
+
+        <label for="time">Time</label>
+        <input id="time" type="text" placeholder="9:00 AM - 3:00 PM" />
+
+        <label for="venue">Venue <span class="req">*</span></label>
+        <input id="venue" type="text" list="venue-options" />
+        <datalist id="venue-options"></datalist>
+
+        <div class="two-cols">
+          <div>
+            <label for="cost">Cost <span class="req">*</span></label>
+            <input id="cost" type="text" placeholder="Free or PHP 100" />
+          </div>
+          <div>
+            <label for="contact">Contact</label>
+            <input id="contact" type="text" />
+          </div>
+        </div>
+
+        <label for="audience">Who can join <span class="req">*</span></label>
+        <input id="audience" type="text" list="audience-options" />
+        <datalist id="audience-options">
+          <option value="Open to everyone"></option>
+          <option value="For PWDs and their families"></option>
+          <option value="Family & caregivers"></option>
+          <option value="Open to anyone interested in learning"></option>
+        </datalist>
+
+        <fieldset class="checks">
+          <legend>Type of disability <span class="req">*</span></legend>
+          <p class="hint-text">
+            Choose who this is for. The public page filters by these.
+          </p>
+          <div id="disability-checks"></div>
+        </fieldset>
+
+        <label for="link">More info link (optional)</label>
+        <input id="link" type="text" placeholder="https://www.facebook.com/..." />
+
+        <label for="description">Description</label>
+        <textarea id="description" rows="4"></textarea>
+
+        <p id="form-error" class="error hidden" role="alert"></p>
+
+        <div class="form-actions">
+          <button id="save-button" class="btn primary" type="submit">Save</button>
+          <a class="btn" href="admin-events.html">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="auth.js"></script>
+  <script src="event-form.js"></script>
+</body>
+</html>

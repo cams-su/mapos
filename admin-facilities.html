@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Facilities - Mapos</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="logo">📍</span>
+        <strong>Mapos</strong>
+      </div>
+
+      <nav class="side-nav">
+        <a href="admin.html">Dashboard</a>
+        <a href="admin-facilities.html" class="active">Manage Facilities</a>
+        <a href="admin-events.html">Manage Programs &amp; Events</a>
+      </nav>
+
+      <button id="logout" class="logout" type="button">Log out</button>
+    </aside>
+
+    <main class="content">
+      <div class="page-head">
+        <h1>Manage Facilities</h1>
+        <a class="btn primary" href="facility-form.html">+ Add Facility</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Facility</th>
+              <th>Type</th>
+              <th>Barangay</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="facility-rows"></tbody>
+        </table>
+      </div>
+
+      <button id="reset-data" class="link-button" type="button">
+        Reset to sample data
+      </button>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="auth.js"></script>
+  <script src="admin-facilities.js"></script>
+</body>
+</html>

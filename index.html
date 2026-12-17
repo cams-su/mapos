@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mapos</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📍</span>
+      <div>
+        <h1>Mapos</h1>
+        <p>Facilities, programs and events for PWDs in Cabuyao</p>
+      </div>
+    </div>
+    <a class="staff-link" href="login.html">Staff login</a>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <div class="tabs">
+        <button id="tab-facilities" class="tab active" type="button">Facilities</button>
+        <button id="tab-events" class="tab" type="button">Programs &amp; Events</button>
+      </div>
+
+      <!-- Facilities section -->
+      <section id="section-facilities">
+        <label class="filter-label" for="facility-search">Search facilities</label>
+        <input
+          id="facility-search"
+          class="filter-input"
+          type="search"
+          placeholder="Name or address"
+        />
+
+        <label class="filter-label spaced" for="facility-type-filter">Type of service</label>
+        <select id="facility-type-filter" class="filter-select"></select>
+
+        <label class="filter-label spaced" for="facility-barangay-filter">Barangay</label>
+        <select id="facility-barangay-filter" class="filter-select"></select>
+
+        <button id="clear-facility-filters" class="link-button" type="button">
+          Clear filters
+        </button>
+
+        <p class="count" id="facility-count"></p>
+        <ul id="facility-list" class="list"></ul>
+      </section>
+
+      <!-- Programs & Events section -->
+      <section id="section-events" class="hidden">
+        <label class="filter-label" for="disability-filter">
+          Filter by type of disability
+        </label>
+        <select id="disability-filter" class="filter-select"></select>
+
+        <label class="check-row">
+          <input type="checkbox" id="free-only" />
+          Free only
+        </label>
+
+        <p class="count" id="event-count"></p>
+        <ul id="event-list" class="list"></ul>
+      </section>
+    </aside>
+
+    <div id="map"></div>
+  </main>
+
+  <!-- Event details card -->
+  <dialog id="event-dialog" class="dialog">
+    <div id="event-dialog-body"></div>
+    <button id="event-dialog-close" class="btn" type="button">Close</button>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

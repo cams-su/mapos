@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Facility - Mapos</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="logo">📍</span>
+        <strong>Mapos</strong>
+      </div>
+
+      <nav class="side-nav">
+        <a href="admin.html">Dashboard</a>
+        <a href="admin-facilities.html" class="active">Manage Facilities</a>
+        <a href="admin-events.html">Manage Programs &amp; Events</a>
+      </nav>
+
+      <button id="logout" class="logout" type="button">Log out</button>
+    </aside>
+
+    <main class="content">
+      <a class="back-link left" href="admin-facilities.html">&lsaquo; Back to facilities</a>
+      <h1 id="form-title">Add Facility</h1>
+
+      <form id="facility-form" class="card form-card" novalidate>
+        <label for="name">Facility name <span class="req">*</span></label>
+        <input id="name" type="text" />
+
+        <div class="two-cols">
+          <div>
+            <label for="type">Type of service <span class="req">*</span></label>
+            <select id="type"></select>
+          </div>
+          <div>
+            <label for="barangay">Barangay <span class="req">*</span></label>
+            <select id="barangay"></select>
+          </div>
+        </div>
+
+        <label for="address">Address <span class="req">*</span></label>
+        <input id="address" type="text" />
+
+        <label for="contact">Contact number</label>
+        <input id="contact" type="text" />
+
+        <div class="two-cols">
+          <div>
+            <label for="lat">Map location: latitude <span class="req">*</span></label>
+            <input id="lat" type="text" inputmode="decimal" placeholder="14.2700" />
+          </div>
+          <div>
+            <label for="lng">Map location: longitude <span class="req">*</span></label>
+            <input id="lng" type="text" inputmode="decimal" placeholder="121.1250" />
+          </div>
+        </div>
+
+        <fieldset class="checks">
+          <legend>Accessibility features</legend>
+          <div id="features"></div>
+        </fieldset>
+
+        <p id="form-error" class="error hidden" role="alert"></p>
+
+        <div class="form-actions">
+          <button id="save-button" class="btn primary" type="submit">Save</button>
+          <a class="btn" href="admin-facilities.html">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="auth.js"></script>
+  <script src="facility-form.js"></script>
+</body>
+</html>

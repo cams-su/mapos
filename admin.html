@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin dashboard - Mapos</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="logo">📍</span>
+        <strong>Mapos</strong>
+      </div>
+
+      <nav class="side-nav">
+        <a href="admin.html" class="active">Dashboard</a>
+        <a href="admin-facilities.html">Manage Facilities</a>
+        <a href="admin-events.html">Manage Programs &amp; Events</a>
+      </nav>
+
+      <button id="logout" class="logout" type="button">Log out</button>
+    </aside>
+
+    <main class="content">
+      <h1>Admin dashboard</h1>
+      <p class="sub">Welcome back. What would you like to manage?</p>
+
+      <div class="cards">
+        <a class="dash-card" href="admin-facilities.html">
+          <span class="icon">📍</span>
+          <h2>Manage Facilities</h2>
+          <p>Add, edit or delete facilities. <span id="facility-total">0</span> facilities listed.</p>
+        </a>
+
+        <a class="dash-card" href="admin-events.html">
+          <span class="icon">📅</span>
+          <h2>Manage Programs &amp; Events</h2>
+          <p>Add, edit or delete programs and events. <span id="event-total">0</span> listed.</p>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="auth.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
